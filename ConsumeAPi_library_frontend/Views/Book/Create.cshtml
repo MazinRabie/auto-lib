@@ -1,0 +1,39 @@
+@model BookDto
+
+@{
+    ViewData["Title"] = "Create Book";
+}
+
+<div class="container mt-4">
+
+    <h2>Create Book</h2>
+    <hr />
+
+    <form method="post" class="card p-4 shadow-sm">
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input asp-for="Title" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Author</label>
+            <input asp-for="Author" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">RFID Tag</label>
+            <input asp-for="RfidTag" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Is Borrowed</label>
+            <input asp-for="IsBorrowed" type="checkbox" class="form-check-input ms-2" />
+        </div>
+
+        <button class="btn btn-primary">Create</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+    </form>
+
+</div>

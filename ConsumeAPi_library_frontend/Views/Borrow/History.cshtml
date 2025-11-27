@@ -1,0 +1,61 @@
+@model List<BorrowRecordDto>
+@{
+    ViewData["Title"] = "Borrowing History";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Borrowing Records</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>User</th>
+                <th>Card UID</th>
+                <th>Book</th>
+                <th>RFID</th>
+                <th>Borrowed At</th>
+                <th>Returned At</th>
+                <th>Status</th>
+                <th>Charge</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.UserName</td>
+                    <td>@r.UserCardUid</td>
+
+                    <td>@r.BookTitle</td>
+                    <td>@r.BookRfid</td>
+
+                    <td>@r.BorrowedAt.ToLocalTime()</td>
+                    <td>@(r.ReturnedAt?.ToLocalTime().ToString() ?? "-")</td>
+
+                    <td>
+                        @if (r.IsReturned)
+                        {
+                            <span class="badge bg-success">Returned</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Borrowed</span>
+                        }
+                    </td>
+                    <td>
+                        @if (r.IsReturned)
+                        {
+                            <span class="text-success fw-bold">@r.Charge.ToString("0.00") EGP</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

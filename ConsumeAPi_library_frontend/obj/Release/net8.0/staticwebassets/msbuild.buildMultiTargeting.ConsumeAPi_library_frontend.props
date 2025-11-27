@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\ConsumeAPi_library_frontend.props" />
+</Project>

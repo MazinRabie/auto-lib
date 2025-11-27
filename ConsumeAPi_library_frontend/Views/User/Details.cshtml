@@ -1,0 +1,32 @@
+@model UserDto
+
+<div class="container mt-4">
+
+    <h2>User Details</h2>
+    <hr />
+
+    <div class="card shadow-sm p-4">
+
+        <p><strong>Name:</strong> @Model.Name</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>RFID:</strong> @Model.CardUid</p>
+        <p><strong>Total Charges:</strong> @Model.TotalCharges</p>
+
+        <p>
+            <strong>Status:</strong>
+            @if (Model.IsInsideLibrary)
+            {
+                <span class="badge bg-success">Inside</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">Outside</span>
+            }
+        </p>
+
+        <div class="d-flex gap-2 mt-3">
+            <a asp-action="Edit" asp-route-rfid="@Model.CardUid" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+</div>

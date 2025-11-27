@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "ConsumeAPi_library_frontend/1.0.0": {
+        "runtime": {
+          "ConsumeAPi_library_frontend.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ConsumeAPi_library_frontend/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,73 @@
+@model List<UserDto>
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="m-0">Users</h2>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-person-plus"></i> Create User
+        </a>
+    </div>
+
+    <form asp-action="Search" method="get" class="input-group mb-4">
+        <input type="text" name="rfid" class="form-control" placeholder="Search by RFID..." />
+        <button class="btn btn-outline-secondary" type="submit">
+            <i class="bi bi-search"></i>
+        </button>
+    </form>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>RFID</th>
+                    <th>Inside?</th>
+                    <th>Total Charges</th>
+                    <th style="width: 220px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>@u.Name</td>
+                        <td>@u.Email</td>
+                        <td>@u.CardUid</td>
+                        <td>
+                            @if (u.IsInsideLibrary)
+                            {
+                                <span class="badge bg-success">Inside</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Outside</span>
+                            }
+                        </td>
+                        <td>@u.TotalCharges</td>
+                        <td>
+                            <a asp-action="Details" asp-route-rfid="@u.CardUid" class="btn btn-info btn-sm me-1">
+                                Details
+                            </a>
+                            <a asp-action="Edit" asp-route-rfid="@u.CardUid" class="btn btn-warning btn-sm me-1">
+                                Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-rfid="@u.CardUid" class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

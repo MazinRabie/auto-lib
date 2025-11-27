@@ -1,0 +1,7 @@
+C:\Users\hp\source\repos\EmbeddSystemsLibraryAutomationProject\ConsumeAPi_library_frontend\obj\Release\net8.0\win-x86\PubTmp\Out\ConsumeAPi_library_frontend.exe
+C:\Users\hp\source\repos\EmbeddSystemsLibraryAutomationProject\ConsumeAPi_library_frontend\obj\Release\net8.0\win-x86\PubTmp\Out\appsettings.Development.json
+C:\Users\hp\source\repos\EmbeddSystemsLibraryAutomationProject\ConsumeAPi_library_frontend\obj\Release\net8.0\win-x86\PubTmp\Out\appsettings.json
+C:\Users\hp\source\repos\EmbeddSystemsLibraryAutomationProject\ConsumeAPi_library_frontend\obj\Release\net8.0\win-x86\PubTmp\Out\ConsumeAPi_library_frontend.dll
+C:\Users\hp\source\repos\EmbeddSystemsLibraryAutomationProject\ConsumeAPi_library_frontend\obj\Release\net8.0\win-x86\PubTmp\Out\ConsumeAPi_library_frontend.deps.json
+C:\Users\hp\source\repos\EmbeddSystemsLibraryAutomationProject\ConsumeAPi_library_frontend\obj\Release\net8.0\win-x86\PubTmp\Out\ConsumeAPi_library_frontend.runtimeconfig.json
+C:\Users\hp\source\repos\EmbeddSystemsLibraryAutomationProject\ConsumeAPi_library_frontend\obj\Release\net8.0\win-x86\PubTmp\Out\ConsumeAPi_library_frontend.pdb

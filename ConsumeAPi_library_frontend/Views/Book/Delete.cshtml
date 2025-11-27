@@ -1,0 +1,36 @@
+@model Book
+
+@{
+    ViewData["Title"] = "Delete Book";
+}
+
+<div class="container mt-4">
+
+    <h2>Delete Book</h2>
+    <hr />
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete this book?
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-3">Title</dt>
+        <dd class="col-sm-9">@Model.Title</dd>
+
+        <dt class="col-sm-3">Author</dt>
+        <dd class="col-sm-9">@Model.Author</dd>
+
+        <dt class="col-sm-3">RFID Tag</dt>
+        <dd class="col-sm-9">@Model.RfidTag</dd>
+
+        <dt class="col-sm-3">Borrowed</dt>
+        <dd class="col-sm-9">@Model.IsBorrowed</dd>
+    </dl>
+
+    <form method="post" asp-action="DeleteConfirmed">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+
+</div>

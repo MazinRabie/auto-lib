@@ -1,0 +1,41 @@
+@model Book
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="container mt-4">
+
+    <h2>Book Details</h2>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Title</dt>
+        <dd class="col-sm-9">@Model.Title</dd>
+
+        <dt class="col-sm-3">Author</dt>
+        <dd class="col-sm-9">@Model.Author</dd>
+
+        <dt class="col-sm-3">RFID Tag</dt>
+        <dd class="col-sm-9">@Model.RfidTag</dd>
+
+        <dt class="col-sm-3">Is Borrowed</dt>
+        <dd class="col-sm-9">
+            @if (Model.IsBorrowed)
+            {
+                <span class="badge bg-danger">Yes</span>
+            }
+            else
+            {
+                <span class="badge bg-success">No</span>
+            }
+        </dd>
+    </dl>
+
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</div>
